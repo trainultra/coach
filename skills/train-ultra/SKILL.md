@@ -1,13 +1,6 @@
 ---
 name: train-ultra
-description: >
-  Ask the user's Train Ultra endurance coach about their training through the Train Ultra MCP tools.
-  Use it WHENEVER the user asks about their workouts, today's or upcoming sessions, how a run or ride went,
-  workout evaluations, their training plan, goals or race readiness, recovery, sleep, soreness,
-  nutrition or fueling, training zones, or what to do next. Trigger it for short asks too:
-  "ask my coach", "what's today?", "how did my run go?", "should I still do intervals?".
-  Also use it when the user wants the coach to change something: move or skip a workout, set a goal,
-  change the plan, or remember a fact.
+description: "Ask the user's Train Ultra endurance coach about their training through the Train Ultra MCP tools. Use it WHENEVER the user asks about their workouts, today's or upcoming sessions, how a run or ride went, workout evaluations, their training plan, goals or race readiness, recovery, sleep, soreness, nutrition or fueling, training zones, or what to do next. Trigger it for short asks too: \"ask my coach\", \"what's today?\", \"how did my run go?\", \"should I still do intervals?\". Also use it when the user wants the coach to change something: move or skip a workout, set a goal, change the plan, or remember a fact."
 last-updated: 2026-11-14
 ---
 
