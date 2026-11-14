@@ -24,7 +24,7 @@
         },
         "required": ["question"]
       },
-      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": false, "openWorldHint": false }
+      "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": false, "openWorldHint": false }
     }
   ]
 }
