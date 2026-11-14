@@ -6,7 +6,9 @@ description: >
   workout evaluations, their training plan, goals or race readiness, recovery, sleep, soreness,
   nutrition or fueling, training zones, or what to do next. Trigger it for short asks too:
   "ask my coach", "what's today?", "how did my run go?", "should I still do intervals?".
-last-updated: 2026-11-13
+  Also use it when the user wants the coach to change something: move or skip a workout, set a goal,
+  change the plan, or remember a fact.
+last-updated: 2026-11-14
 ---
 
 # Train Ultra coach
@@ -33,6 +35,24 @@ Good calls:
 Do not call the coach for general questions that do not depend on the user's own training, such as
 "what is a tempo run?". Answer those yourself.
 
+## Questions and changes
+
+The server has two tools:
+
+- `ask_train_ultra_coach` only reads. Use it for every question. When a change would help, the coach
+  answers and offers the exact change, for example "Want me to move Saturday's run to Sunday?".
+- `ask_train_ultra_coach_to_change` makes changes: planned workouts and rest days, goals, the training
+  plan, zones, nutrition targets, and what the coach remembers. Use it only when the user asks for a
+  change or says yes to a change the coach offered. Pass the same `conversation_id` so the coach keeps
+  the context. Your client may ask the user to approve this tool, because it can remove workouts.
+
+Examples:
+
+- "Move my long run to Sunday." → `ask_train_ultra_coach_to_change`.
+- "Should I move my long run?" → `ask_train_ultra_coach`; if the coach offers the move and the user says
+  yes, send "Yes, move it" to `ask_train_ultra_coach_to_change` with the same `conversation_id`.
+- "Remember that my left knee is sore." → `ask_train_ultra_coach_to_change`.
+
 ## How to ask
 
 - Pass the user's question in their own words. Add the facts they gave you in this chat, such as how they
@@ -45,7 +65,8 @@ Do not call the coach for general questions that do not depend on the user's own
 
 - Relay the coach's answer in the coach's words. Do not rewrite the plan or add your own training advice
   on top of it.
-- If the answer lists `events` (for example a changed workout), tell the user what changed.
+- If the answer from `ask_train_ultra_coach_to_change` lists `events` (for example a moved workout), tell
+  the user what changed.
 - If the coach asks the user something, pass the question on and send the user's reply back to the coach
   with the same `conversation_id`.
 

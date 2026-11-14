@@ -1,7 +1,7 @@
 {
   "identifier": "train-ultra-coach",
   "name": "Train Ultra",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ask your Train Ultra endurance coach about your training from any AI assistant: today's workout, how a run went, your plan, goals, recovery and nutrition. OAuth sign-in, no API key.",
   "author": "Train Ultra",
   "authorUrl": "https://trainultra.app",
@@ -9,22 +9,87 @@
   "cloudEndpoint": "https://trainultra.app/mcp",
   "category": "health-wellness",
   "icon": "https://raw.githubusercontent.com/trainultra/coach/main/assets/icon.png",
-  "tags": ["running", "ultramarathon", "trail-running", "endurance", "coach", "training", "fitness"],
+  "tags": [
+    "running",
+    "ultramarathon",
+    "trail-running",
+    "endurance",
+    "coach",
+    "training",
+    "fitness"
+  ],
   "tools": [
     {
       "name": "ask_train_ultra_coach",
       "title": "Ask your Train Ultra coach",
-      "description": "Ask the user's Train Ultra coach about their training: today's or upcoming workouts, how a recent run or ride went, workout evaluations, goals and race readiness, recovery, sleep, nutrition, training zones, or what to do next. Pass conversation_id to continue a conversation.",
+      "description": "Ask the user's Train Ultra coach about their training: today's or upcoming workouts, how a recent run or ride went, workout evaluations, goals and race readiness, recovery, sleep, nutrition, training zones, or what to do next. This tool only reads: the coach cannot change anything through it. When the user wants a change, use ask_train_ultra_coach_to_change. Pass conversation_id to continue a conversation.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "question": { "type": "string", "minLength": 1, "description": "The question to ask the Train Ultra coach." },
-          "conversation_id": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Optional Train Ultra coach conversation id to continue." },
-          "timezone": { "type": "string", "minLength": 1, "maxLength": 100, "description": "Optional IANA timezone for calendar-aware coaching." }
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The question to ask the Train Ultra coach."
+          },
+          "conversation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Optional Train Ultra coach conversation id to continue."
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Optional IANA timezone for calendar-aware coaching."
+          }
         },
-        "required": ["question"]
+        "required": [
+          "question"
+        ]
       },
-      "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": false, "openWorldHint": false }
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ask_train_ultra_coach_to_change",
+      "title": "Ask your Train Ultra coach to make a change",
+      "description": "Ask the user's Train Ultra coach to change something: add, move, update, or remove planned workouts or rest days, set or update goals, build or change a training plan, update training zones or nutrition targets, or save something the coach should remember. Use it only when the user asks for a change, or agrees to a change the coach suggested. For questions, use ask_train_ultra_coach. Pass the conversation_id from that answer so the coach keeps the context.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The question to ask the Train Ultra coach."
+          },
+          "conversation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Optional Train Ultra coach conversation id to continue."
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Optional IANA timezone for calendar-aware coaching."
+          }
+        },
+        "required": [
+          "question"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
     }
   ]
 }

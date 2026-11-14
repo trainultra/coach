@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "train-ultra",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ask your Train Ultra endurance coach about your training from any AI assistant: today's workout, how a run went, your plan, goals, recovery and nutrition. OAuth sign-in, no API key.",
   "author": {
     "name": "Train Ultra",

@@ -114,14 +114,15 @@ Use Streamable HTTP with `https://trainultra.app/mcp`. Clients with OAuth 2.1 su
 
 | Tool | What it does |
 |---|---|
-| `ask_train_ultra_coach` | Asks your Train Ultra coach a question about your training and returns the coach's answer. Pass `conversation_id` to continue a conversation. When you ask, the coach can change your plan, such as moving a workout, the same way it does in the app. |
+| `ask_train_ultra_coach` | Asks your Train Ultra coach a question about your training and returns the coach's answer. Read-only: the coach cannot change anything through it. When a change would help, the coach offers it. Pass `conversation_id` to continue a conversation. |
+| `ask_train_ultra_coach_to_change` | Asks your coach to make a change: add, move, update or remove planned workouts or rest days, set goals, build or change a training plan, update zones or nutrition targets, or save something it should remember. Marked destructive, so assistants that confirm such tools ask you first. Pass the `conversation_id` from the earlier answer. |
 
 ## Access, privacy and safety
 
 - MCP access is part of Pro and the 14-day Trial. Free accounts can create an account and read the guide, but cannot connect an assistant.
 - Each connection is personal. The coach only sees your own Train Ultra account.
 - The server exposes the coach, not your raw data. There are no tools for raw activity files, GPS tracks, billing or account settings.
-- The coach follows the same rules as in the app. When you ask it to, it can add, move or remove planned workouts and save goals and notes it should remember. It cannot change billing or account settings.
+- Questions go to the read-only tool. Changes go only through `ask_train_ultra_coach_to_change`, with the same rules as the coach in the app. Neither tool can change billing or account settings.
 - Disconnect any assistant from Train Ultra **Settings**, **Other AI Tools**. A connection stops working after 90 days without use.
 - Every tool call goes to Train Ultra's hosted server at `trainultra.app`. This repo holds configuration and a skill only, no server code.
 
