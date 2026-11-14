@@ -1,6 +1,6 @@
 {
   "name": "train-ultra",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Ask your Train Ultra endurance coach about your training from Gemini CLI",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
