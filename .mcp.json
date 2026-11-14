@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "train-ultra": {
+      "type": "http",
+      "url": "https://trainultra.app/mcp"
+    }
+  }
+}

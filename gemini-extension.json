@@ -1,0 +1,15 @@
+{
+  "name": "train-ultra",
+  "version": "1.0.0",
+  "description": "Ask your Train Ultra endurance coach about your training from Gemini CLI",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "train-ultra": {
+      "httpUrl": "https://trainultra.app/mcp",
+      "oauth": {
+        "enabled": true
+      },
+      "timeout": 60000
+    }
+  }
+}

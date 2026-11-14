@@ -1,0 +1,28 @@
+{
+  "name": "trainultra",
+  "owner": {
+    "name": "Train Ultra",
+    "email": "support@sparemilestudio.com"
+  },
+  "metadata": {
+    "description": "Ask your Train Ultra endurance coach about your training from any AI assistant: today's workout, how a run went, your plan, goals, recovery and nutrition. OAuth sign-in, no API key.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "train-ultra",
+      "source": "./",
+      "description": "Ask your Train Ultra endurance coach about your training from any AI assistant: today's workout, how a run went, your plan, goals, recovery and nutrition. OAuth sign-in, no API key.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Train Ultra",
+        "url": "https://trainultra.app"
+      },
+      "homepage": "https://trainultra.app/docs/mcp",
+      "repository": "https://github.com/trainultra/coach",
+      "license": "MIT",
+      "keywords": ["running", "ultramarathon", "trail-running", "endurance", "coach", "training", "fitness"],
+      "strict": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.trainultra/coach",
+  "title": "Train Ultra",
+  "description": "Ask your private endurance coach about your workouts, plan, goals, recovery and nutrition.",
+  "version": "1.0.0",
+  "websiteUrl": "https://trainultra.app/docs/mcp",
+  "repository": {
+    "url": "https://github.com/trainultra/coach",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://trainultra.app/mcp"
+    }
+  ]
+}

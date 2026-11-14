@@ -1,0 +1,19 @@
+<svg width="512" height="512" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Train Ultra">
+  <defs>
+    <linearGradient id="fvBg" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a1a21"/>
+      <stop offset="1" stop-color="#0a0a0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" ry="224" fill="url(#fvBg)"/>
+  <path fill="#fafafa" d="
+    M140 538 C140 526 150 516 162 516 L294 516 C307 516 318 509 324 498
+    L400 365 C415 339 452 339 467 365 L552 611 C561 628 584 628 593 611
+    L672 454 C687 425 727 425 742 454 L799 554 C804 563 814 570 825 570
+    L860 570 C872 570 882 580 882 592 C882 604 872 614 860 614 L825 614
+    C798 614 773 599 760 576 L707 484 L632 634 C603 691 542 691 513 634
+    L434 405 L362 531 C348 555 323 560 294 560 L162 560 C150 560 140 550 140 538 Z"/>
+  <path fill="#ff6a1a" d="
+    M820 260 C832 324 856 348 920 360 C856 372 832 396 820 460
+    C808 396 784 372 720 360 C784 348 808 324 820 260 Z"/>
+</svg>
