@@ -1,7 +1,7 @@
 {
   "name": "train-ultra",
   "description": "Ask your Train Ultra endurance coach about your training from any AI assistant: today's workout, how a run went, your plan, goals, recovery and nutrition. OAuth sign-in, no API key.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "Train Ultra",
     "url": "https://trainultra.app"

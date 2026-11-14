@@ -96,7 +96,24 @@ gemini extensions install https://github.com/trainultra/coach
 hermes plugins install train-ultra
 ```
 
-Hermes signs in through `mcp-remote` (pinned version, run with `npx`). The first use opens your browser and a local callback port, and stores the OAuth tokens under `~/.mcp-auth`.
+The plugin adds the Train Ultra skill and the server URL. A portable plugin cannot turn on OAuth in Hermes, so add a native server entry with the same name to `~/.hermes/config.yaml`. Hermes then uses this entry in place of the plugin's entry:
+
+```yaml
+mcp_servers:
+  train-ultra:
+    url: https://trainultra.app/mcp
+    auth: oauth
+    trust: untrusted
+```
+
+Then sign in and check the connection:
+
+```bash
+hermes mcp login train-ultra
+hermes mcp test train-ultra
+```
+
+`hermes mcp login` opens your browser and a local callback port. Hermes stores the OAuth tokens. In a session that is already running, `/reload-mcp` loads the tools. A cron job or other unattended run cannot finish the sign-in. `trust: untrusted` makes Hermes ask you before each call to `ask_train_ultra_coach_to_change`.
 
 ### Skills (`npx skills`)
 
