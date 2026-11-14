@@ -68,7 +68,7 @@ Examples:
 | Error | What to tell the user |
 |---|---|
 | Sign-in needed or 401 | Reconnect Train Ultra in this assistant. |
-| 403 subscription required | MCP access is part of Train Ultra Pro and the 14-day Trial. They can upgrade at trainultra.app. |
+| The tool says the plan does not include the coach here | Relay the message. MCP access is part of Train Ultra Pro and the 14-day Trial. After they upgrade at trainultra.app/billing, the same connection works again. |
 | 429 rate limited | Wait a minute and try again. |
 
 More: [trainultra.app/docs/mcp](https://trainultra.app/docs/mcp)
