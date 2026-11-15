@@ -115,6 +115,10 @@ Use Streamable HTTP with `https://trainultra.app/mcp`. Clients with OAuth 2.1 su
 | Tool | What it does |
 |---|---|
 | `ask_train_ultra_coach` | Asks your Train Ultra coach a question about your training and returns the coach's answer. Read-only: the coach cannot change anything through it. When a change would help, the coach offers it. Pass `conversation_id` to continue a conversation. |
+| `get_today` | Returns today's training: the coach's recommendation for today and why, today's planned and done workouts, the next workout, the coach's note on training load, and recovery signals (HRV, resting heart rate, sleep). Read-only and fast: no wait for the coach. |
+| `get_this_week` | Returns this week, Monday to Sunday: each day's workouts and status (done, planned, missed, rest), done and planned time, and the coach's note on the week. Read-only and fast. |
+| `get_goal_status` | Returns your main goal, such as a race, with its date, target and time to go, and the coach's view of how it is going. Read-only and fast. |
+| `get_latest_workout` | Returns your most recent workout from the last 30 days with distance, time and climb, and the coach's full evaluation. Read-only and fast. |
 | `ask_train_ultra_coach_to_change` | Asks your coach to make a change: add, move, update or remove planned workouts or rest days, set goals, build or change a training plan, update zones or nutrition targets, or save something it should remember. Marked destructive, so assistants that confirm such tools ask you first. Pass the `conversation_id` from the earlier answer. |
 
 ## Access, privacy and safety
@@ -122,7 +126,7 @@ Use Streamable HTTP with `https://trainultra.app/mcp`. Clients with OAuth 2.1 su
 - MCP access is part of Pro and the 14-day Trial. Free accounts can create an account and read the guide, but cannot connect an assistant.
 - Each connection is personal. The coach only sees your own Train Ultra account.
 - The server exposes the coach, not your raw data. There are no tools for raw activity files, GPS tracks, billing or account settings.
-- Questions go to the read-only tool. Changes go only through `ask_train_ultra_coach_to_change`, with the same rules as the coach in the app. Neither tool can change billing or account settings.
+- Questions and the four `get_` tools only read. Changes go only through `ask_train_ultra_coach_to_change`, with the same rules as the coach in the app. No tool can change billing or account settings.
 - Disconnect any assistant from Train Ultra **Settings**, **Other AI Tools**. A connection stops working after 90 days without use.
 - Every tool call goes to Train Ultra's hosted server at `trainultra.app`. This repo holds configuration and a skill only, no server code.
 

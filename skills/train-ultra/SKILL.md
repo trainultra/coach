@@ -1,7 +1,7 @@
 ---
 name: train-ultra
 description: "Ask the user's Train Ultra endurance coach about their training through the Train Ultra MCP tools. Use it WHENEVER the user asks about their workouts, today's or upcoming sessions, how a run or ride went, workout evaluations, their training plan, goals or race readiness, recovery, sleep, soreness, nutrition or fueling, training zones, or what to do next. Trigger it for short asks too: \"ask my coach\", \"what's today?\", \"how did my run go?\", \"should I still do intervals?\". Also use it when the user wants the coach to change something: move or skip a workout, set a goal, change the plan, or remember a fact."
-last-updated: 2026-11-14
+last-updated: 2026-11-15
 ---
 
 # Train Ultra coach
@@ -13,16 +13,30 @@ goals, training plan, coach memory, and recovery and nutrition data when the use
 If more than 30 days have passed since `last-updated`, tell the user this skill may be outdated and that
 `npx skills update` or `/plugin marketplace update` refreshes it.
 
+## Quick reads
+
+Four tools return what the coach already wrote, at once, with no input:
+
+- `get_today`: today's recommendation and why, today's workouts, the training load note, and recovery
+  (HRV, resting heart rate, sleep).
+- `get_this_week`: each day of this week with its workouts and status, and the coach's note on the week.
+- `get_goal_status`: the main goal, time to go, and the coach's view of it.
+- `get_latest_workout`: the most recent workout in the last 30 days with the coach's full evaluation.
+
+Use them for "what's today?", "what's my week?", "how's my goal?" and "how did my last run go?". If a
+result says `coach_updating: true`, the facts are current and the coach's words are being rewritten. For
+anything they do not answer, ask the coach.
+
 ## When to call the coach
 
-Call `ask_train_ultra_coach` for any question about the user's own training. Do not answer from general
+Call `ask_train_ultra_coach` for any other question about the user's own training. Do not answer from general
 knowledge, and do not look in email, calendar or other apps for workouts or plans. The coach has the data.
 
 Good calls:
 
-- "What is my workout today?" → ask the coach.
-- "How did yesterday's long run go?" → ask the coach.
-- "Am I ready for my 50K in March?" → ask the coach.
+- "What is my workout today?" → `get_today`.
+- "How did yesterday's long run go?" → `get_latest_workout`, or ask the coach about an older run.
+- "Am I ready for my 50K in March?" → ask the coach; `get_goal_status` for a quick status.
 - "I feel tired. Should I skip tomorrow?" → ask the coach, and include how the user feels.
 
 Do not call the coach for general questions that do not depend on the user's own training, such as
@@ -30,7 +44,7 @@ Do not call the coach for general questions that do not depend on the user's own
 
 ## Questions and changes
 
-The server has two tools:
+The server has two coach tools:
 
 - `ask_train_ultra_coach` only reads. Use it for every question. When a change would help, the coach
   answers and offers the exact change, for example "Want me to move Saturday's run to Sunday?".
