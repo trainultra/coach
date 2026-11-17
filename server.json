@@ -3,8 +3,24 @@
   "name": "app.trainultra/coach",
   "title": "Train Ultra",
   "description": "Ask your private endurance coach about your workouts, plan, goals, recovery and nutrition.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://trainultra.app/docs/mcp",
+  "icons": [
+    {
+      "src": "https://trainultra.app/img/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://trainultra.app/img/favicon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/trainultra/coach",
     "source": "github"
