@@ -26,7 +26,7 @@
       "interface": {
         "displayName": "Train Ultra",
         "shortDescription": "Your private endurance coach",
-        "longDescription": "Train Ultra is a private AI coach for runners, trail runners and ultra athletes. It reads every workout you do, evaluates it, and keeps your goals, training plan, recovery and nutrition in view.\n\nConnect Train Ultra to ask your coach from ChatGPT. Ask what today’s workout is and why, how a long run went, whether this week looks too hard, or whether you are on track for your race. The coach answers from your own training history, the same as in the Train Ultra app.\n\nWhen you want a change, ask for it: move a run, add a rest day, set a goal, or adjust the plan. The coach makes the change in your Train Ultra calendar, and asks you first when it affects other workouts.\n\nThe connection gives ChatGPT your coach, not your raw data. There are no tools for activity files, GPS tracks, billing or account settings. You can disconnect at any time in Train Ultra Settings, Other AI Tools.\n\nRequires a Train Ultra account with Pro or the 14-day trial that every new account gets.",
+        "longDescription": "Train Ultra is a private AI coach for runners, trail runners and ultra athletes. It reads every workout you do, evaluates it, and keeps your goals, training plan, recovery and nutrition in view.\n\nConnect Train Ultra to ask your coach from ChatGPT. Ask what today’s workout is and why, how a long run went, whether this week looks too hard, or whether you are on track for your race. The coach answers from your own training history, the same as in the Train Ultra app.\n\nWhen you want a change, ask for it: move a run, add a rest day, set a goal, or adjust the plan. The coach makes the change in your Train Ultra calendar, and asks you first when it affects other workouts.\n\nThe connection gives ChatGPT your coach and short summaries of your training (today, this week, your goal, your latest workout), not your raw data. There are no tools for activity files, GPS tracks, billing or account settings. You can disconnect at any time in Train Ultra Settings, Other AI Tools.\n\nRequires a Train Ultra account with Pro or the 14-day trial that every new account gets.",
         "developerName": "Spare Mile, LLC",
         "category": "Health & Fitness",
         "capabilities": [
@@ -52,28 +52,28 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Weekly plan: the coach explains this week from the athlete plan, with no changes.",
-              "prompt": "What is on my training plan this week, and why?",
-              "tools_triggered": "ask_train_ultra_coach",
-              "expected_behavior": "Names this week’s runs and the purpose of the week from the review athlete’s plan (a March 50K build). No changes; events is empty."
+              "description": "Weekly plan: the week from the athlete plan, read-only.",
+              "prompt": "What is on my training plan this week?",
+              "tools_triggered": "get_this_week",
+              "expected_behavior": "Lists each day from Monday to Sunday with its workouts and status (done, planned, missed, rest), the week’s done and planned time, and the coach’s note on the week. No changes."
+            },
+            {
+              "description": "Today’s training, read-only.",
+              "prompt": "What should I do for training today?",
+              "tools_triggered": "get_today",
+              "expected_behavior": "Gives the coach’s recommendation for today and why, today’s planned workout, and the next workout. No changes."
             },
             {
               "description": "Workout feedback on a recent run.",
-              "prompt": "How did my Wednesday hill workout go?",
+              "prompt": "How did my November 11 hill repeats go?",
               "tools_triggered": "ask_train_ultra_coach",
               "expected_behavior": "Gives the distance, time, climbing and heart rate of that run, a short assessment, and a follow-up question. No changes."
             },
             {
               "description": "Race readiness for the athlete goal.",
               "prompt": "Am I on track for my 50K in March?",
-              "tools_triggered": "ask_train_ultra_coach",
-              "expected_behavior": "Gives a verdict on the March 27 trail 50K goal from recent training, with the key check before race day. No changes."
-            },
-            {
-              "description": "Recovery decision after poor sleep.",
-              "prompt": "I slept badly last night. Should I still do my run tomorrow?",
-              "tools_triggered": "ask_train_ultra_coach",
-              "expected_behavior": "Advises on tomorrow’s planned run and names the signs that would change it. No changes."
+              "tools_triggered": "get_goal_status",
+              "expected_behavior": "Gives the March 27 trail 50K goal with its date, target and time to go, and the coach’s current view of how the goal is going. No changes."
             },
             {
               "description": "Plan change on request.",
@@ -101,7 +101,7 @@
         "commerce_description": "Train Ultra sells nothing and takes no payments through this plugin."
       },
       "publication": {
-        "release_notes": "First release: ask your Train Ultra coach (read-only) and ask it to make a change to your training plan."
+        "release_notes": "First release: see today, this week, your goal and your latest workout, ask your Train Ultra coach (read-only), and ask it to make a change to your training plan."
       }
     }
   }
