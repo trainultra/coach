@@ -36,9 +36,10 @@ The coach answers in its own words, with the same context and safety rules as th
 
 ### ChatGPT
 
-1. Open **Settings**, then **Connectors**, and create a connector.
-2. Enter `https://trainultra.app/mcp`.
-3. Sign in to Train Ultra and select **Connect**.
+Train Ultra is in the ChatGPT plugin directory.
+
+1. Open [Train Ultra in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b01d5ca4b2481919ac81069c4a76e7c) and select **Connect**.
+2. Sign in to Train Ultra and select **Connect**.
 
 ### Claude Code
 
